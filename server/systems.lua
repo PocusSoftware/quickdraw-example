@@ -9,9 +9,9 @@ local addDuelists = {
     receives = { ecsCore.PlayerJoined },
     writes = { quickdraw.Duelist },
     run = function(ctx)
-        local joined = ctx.received(ecsCore.PlayerJoined)
-        for i = 1, joined.count do
-            local entity = joined.entity[i]
+        local joins = ctx.received(ecsCore.PlayerJoined)
+        for i = 1, joins.count do
+            local entity = joins.entity[i]
             if entity and not ctx.has(entity, quickdraw.Duelist) then
                 ctx.add(entity, quickdraw.Duelist, { wins = 0 })
             end
@@ -26,10 +26,10 @@ local scoreKills = {
     reads = { ecsCore.Player },
     writes = { quickdraw.Duelist },
     run = function(ctx)
-        local died = ctx.received(ecsCore.PlayerDied)
-        for i = 1, died.count do
-            local killer = died.killer[i]
-            if killer ~= 0 and killer ~= died.player[i] then
+        local deaths = ctx.received(ecsCore.PlayerDied)
+        for i = 1, deaths.count do
+            local killer = deaths.killer[i]
+            if killer ~= 0 and killer ~= deaths.player[i] then
                 local entity = ctx.find(ecsCore.Player, 'serverId', killer)
                 if entity then
                     local wins = ctx.read(entity, quickdraw.Duelist, 'wins')
