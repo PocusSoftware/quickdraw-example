@@ -1,0 +1,9 @@
+{
+    "quickdraw": {
+        "label": "Quickdraw",
+        "round_won": "%s has %d round win(s)",
+        "wins": "%d win(s)",
+        "draw_title": "Quickdraw",
+        "draw": "Nobody won the match."
+    }
+}
