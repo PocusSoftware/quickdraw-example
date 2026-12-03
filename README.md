@@ -4,7 +4,7 @@ The example addon from the [Pocus Framework docs](https://pocus.software/docs/fi
 
 ## Install
 
-Copy this folder into the framework as `addons/quickdraw`, then restart the resource:
+Copy this folder into the framework as `addons/quickdraw` (a ZIP download extracts as `quickdraw-example-main`, rename it), then restart the resource:
 
 ```text
 pocus_framework/
