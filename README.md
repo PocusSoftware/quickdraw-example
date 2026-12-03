@@ -26,3 +26,7 @@ Join with `/join quickdraw`.
 - `locales/en.json` holds every string.
 
 The tutorial walks through each file: https://pocus.software/docs/first-addon
+
+## License
+
+LGPL-3.0-or-later, see [LICENSE](LICENSE).
